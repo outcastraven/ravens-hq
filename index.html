@@ -22,7 +22,18 @@
       <!-- Restrict the white edge to the wordmark below the raven artwork. -->
       <feFlood x="0" y=".705" width="1" height=".295" flood-color="white" result="wordmark-area"/>
       <feComposite in="wordmark-area" in2="expanded" operator="in" result="outline"/>
-      <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+      <!-- The angled mask follows the small lettering on the case. -->
+      <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201672%20941%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M939%20348%201094%20406%201040%20504%20907%20459Z%22%2F%3E%3C%2Fsvg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="case-letter-area"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 .7 -.9 0 -.65" result="case-gold"/>
+      <feComponentTransfer in="case-gold" result="case-letter-color">
+        <feFuncA type="linear" slope="4" intercept="-.12"/>
+      </feComponentTransfer>
+      <feComposite in="case-letter-color" in2="case-letter-area" operator="in" result="case-letters"/>
+      <feMorphology in="case-letters" operator="dilate" radius=".0025 .0045" result="case-expanded"/>
+      <feFlood flood-color="white" flood-opacity=".68" result="case-white"/>
+      <feComposite in="case-expanded" in2="case-letters" operator="out" result="case-edge"/>
+      <feComposite in="case-white" in2="case-edge" operator="in" result="case-outline"/>
+      <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/><feMergeNode in="case-outline"/></feMerge>
     </filter>
   </defs>
 </svg>
